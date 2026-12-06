@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <title>Document</title>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center gap-4">
+   
+    <div class="rounded-[25px] border-2 border-[#ddd] p-4 w-[240px] h-[240px] flex items-center justify-center">
+    <img src="diceimg/dice.png" alt="" id="myimg" class="max-w-full max-h-full">
+    </div>
+    <div id="changes" class="text-lg font-semibold text-white rounded-[14px] px-8 py-2 bg-linear-[135deg] from-[#ca84a6] to-[#9f3e6d]">Changes = 0</div>
+    <div class="flex justify-center items-center gap-3 w-[300px]">
+    <button class="flex-1 h-13 cursor-pointer border-none rounded-[14px] text-[17px] font-semibold bg-linear-[135deg] from-[#667eea] to-[#764ba2] text-white" onclick="randomDice()">Roll 🎲</button>
+    <button class="flex-1 h-13 cursor-pointer border-none rounded-[14px] text-[17px] font-semibold bg-[#f0f0f3] text-[#555]" onclick="resetGame()">Try again</button>
+    </div>
+    <script>
+
+let myChanges = 0;
+
+const randomDice = function() {
+    const num = Math.ceil(6*Math.random());
+    console.log(num);
+    myimg.src= `diceimg/${num}.png`
+          myChanges++;
+    changes.innerText= `Changes = ${myChanges}`
+}
+
+function resetGame() {
+    myChanges = 0;
+    changes.innerText = `Changes = ${myChanges}`;
+    myimg.src = "diceimg/1.png";
+}
+
+    </script>
+    
+</body>
+</html>
